@@ -1,4 +1,6 @@
 import { registerRoot } from "remotion";
-import { Trailer } from "./composition";
+import { Trailer, composition } from "./composition";
 
 registerRoot(Trailer);
+
+export { composition };
