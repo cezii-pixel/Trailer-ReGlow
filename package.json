@@ -1,0 +1,25 @@
+{
+  "name": "reglow-trailer",
+  "version": "1.0.0",
+  "description": "ReGlow app trailer rendered with Remotion — 80+ seconds, 100% based on ReGlow source UI/features",
+  "private": true,
+  "scripts": {
+    "start": "remotion preview",
+    "build": "remotion build",
+    "render": "remotion render src/composition.ts Trailer out/trailer.mp4 --codec h264 --fps 30"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.212",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.212"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
