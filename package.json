@@ -6,7 +6,7 @@
   "scripts": {
     "start": "remotion preview",
     "build": "remotion build",
-    "render": "remotion render src/composition.ts Trailer out/trailer.mp4 --codec h264 --fps 30"
+    "render": "remotion render src/index.ts Trailer out/trailer.mp4 --codec h264 --fps 30"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.212",

@@ -25,9 +25,8 @@ jobs:
 
       - name: Render trailer (Remotion)
         run: |
-          npm run render -- --output out/trailer.mp4
+          npm run render
         env:
-          # Remotion needs no GPU on Linux for CPU render; set this if you want faster rendering:
           REMOCTION_DISABLE_GPU: "true"
 
       - name: Upload trailer artifact
