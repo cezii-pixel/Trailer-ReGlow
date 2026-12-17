@@ -1,14 +1,14 @@
-import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
+import { interpolate, AbsoluteFill as Abs } from "remotion";
 import { ReGlowColors } from "../utils/colors";
 
-export const Export = () => {
-  const frame = useCurrentFrame();
-  // 50–59s (frame 1500–1770): cards fade in 1500–1590f, progress 1530–1620f
+// 50-59s — ReGlow export: formats, progress bar, no watermark
+export const Export = ({ frame }: { frame: number }) => {
   const cardOpacity = interpolate(frame, [1500, 1590], [0, 1]);
   const progress = interpolate(frame, [1530, 1620], [0, 1]);
 
   return (
-    <Abs style={{ top: 0, left: 0, right: 0, bottom: 0, background: ReGlowColors.HomeBg }}>
+    <Abs style={{ top: 0, left: 0, right: 0, bottom: 0, background: ReGlowColors.BgDark }}>
+      {/* Top bar */}
       <div
         style={{
           position: "absolute",
@@ -16,22 +16,50 @@ export const Export = () => {
           left: 0,
           right: 0,
           height: 56,
-          background: ReGlowColors.HomeBg,
-          borderBottom: `1px solid ${ReGlowColors.HomeLine}`,
+          background: ReGlowColors.BgDark,
+          borderBottom: `1px solid ${ReGlowColors.Border}`,
           display: "flex",
           alignItems: "center",
-          padding: "0 20px",
+          padding: "0 16px",
+          justifyContent: "space-between",
         }}
       >
-        <div style={{ fontSize: 18, fontWeight: 800, color: ReGlowColors.HomeInk, letterSpacing: -0.5 }}>
-          Export
+        <div
+          style={{
+            width: 32,
+            height: 32,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: ReGlowColors.TextPrimary,
+            fontSize: 24,
+          }}
+        >
+          ←
+        </div>
+        <div style={{ fontSize: 20, fontWeight: 800, color: ReGlowColors.TextPrimary }}>
+          Ekspor
+        </div>
+        <div
+          style={{
+            width: 32,
+            height: 32,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: ReGlowColors.TextSecondary,
+            fontSize: 24,
+          }}
+        >
+          🔍
         </div>
       </div>
 
+      {/* Export info */}
       <div
         style={{
           position: "absolute",
-          top: 90,
+          top: 72,
           left: 0,
           right: 0,
           display: "flex",
@@ -41,27 +69,36 @@ export const Export = () => {
           opacity: cardOpacity,
         }}
       >
-        <div style={{ fontSize: 26, fontWeight: 800, color: ReGlowColors.HomeInk, textAlign: "center" }}>
-          Export without watermark
+        <div style={{ fontSize: 20, fontWeight: 800, color: ReGlowColors.TextPrimary }}>
+          Ekspor tanpa tanda air
         </div>
-        <div style={{ fontSize: 15, color: ReGlowColors.HomeMid, textAlign: "center", maxWidth: 500 }}>
+        <div style={{ fontSize: 13, color: ReGlowColors.TextSecondary, textAlign: "center", maxWidth: 500 }}>
           MP4 · MOV · WebM · GIF · PNG sequence · project bundles. <br />
-          Lands in DCIM/ReGlow & Documents/ReGlow — no watermark, no subscription.
+          Tersimpan di DCIM/ReGlow & Documents/ReGlow — tanpa tanda air, tanpa langganan.
         </div>
 
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", marginTop: 20 }}>
+        {/* Format chips */}
+        <div
+          style={{
+            display: "flex",
+            gap: 10,
+            flexWrap: "wrap",
+            justifyContent: "center",
+            marginTop: 20,
+            opacity: cardOpacity,
+          }}
+        >
           {["MP4", "MOV", "WebM", "GIF", "PNG sequence", "Project bundle"].map((fmt) => (
             <div
               key={fmt}
               style={{
                 padding: "8px 16px",
-                background: ReGlowColors.Card,
-                border: `1px solid ${ReGlowColors.HomeLine}`,
+                background: ReGlowColors.BgPanel,
+                border: `1px solid ${ReGlowColors.Border}`,
                 borderRadius: 20,
-                fontSize: 13,
+                fontSize: 12,
                 fontWeight: 700,
-                color: ReGlowColors.HomeInk,
-                boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+                color: ReGlowColors.TextPrimary,
               }}
             >
               {fmt}
@@ -70,32 +107,32 @@ export const Export = () => {
         </div>
       </div>
 
+      {/* Progress bar */}
       <div
         style={{
           position: "absolute",
           bottom: 120,
-          left: 80,
-          right: 80,
+          left: 40,
+          right: 40,
           opacity: cardOpacity,
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 12, fontWeight: 700, color: ReGlowColors.HomeMid }}>
-          <span>Rendering</span>
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 12, fontWeight: 700, color: ReGlowColors.TextSecondary }}>
+          <span>Merender</span>
           <span>{Math.round(progress * 100)}%</span>
         </div>
-        <div style={{ height: 10, background: ReGlowColors.HomeLine, borderRadius: 5, overflow: "hidden" }}>
+        <div style={{ height: 8, background: ReGlowColors.BgInput, borderRadius: 4, overflow: "hidden" }}>
           <div
             style={{
               height: "100%",
               width: `${progress * 100}%`,
-              background: ReGlowColors.HomeAccent,
-              borderRadius: 5,
-              boxShadow: `0 0 12px ${ReGlowColors.HomeAccent}`,
+              background: ReGlowColors.ButtonPrimary,
+              borderRadius: 4,
             }}
           />
         </div>
-        <div style={{ marginTop: 8, fontSize: 12, color: ReGlowColors.HomeMid }}>
-          Saved to DCIM/ReGlow · no watermark
+        <div style={{ marginTop: 8, fontSize: 12, color: ReGlowColors.TextMuted }}>
+          Tersimpan di DCIM/ReGlow · tanpa tanda air
         </div>
       </div>
     </Abs>

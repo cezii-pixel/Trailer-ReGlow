@@ -1,10 +1,9 @@
-import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
+import { interpolate, AbsoluteFill as Abs } from "remotion";
 import { NoNIcon, NoNWordmark } from "../components/NoNLogo";
 import { ReGlowColors } from "../utils/colors";
 
-export const Outro = () => {
-  const frame = useCurrentFrame();
-  // 59–80s (frame 1770–2400): icon scales 1770–1890f, wordmark 1830–1930f, tagline 1880–1980f
+// 59-80s — Outro: NoN parent brand icon + wordmark + tagline on black
+export const Outro = ({ frame }: { frame: number }) => {
   const iconScale = interpolate(frame, [1770, 1890], [0.5, 1]);
   const iconOpacity = interpolate(frame, [1770, 1890], [0, 1]);
   const wordmarkOpacity = interpolate(frame, [1830, 1930], [0, 1]);
@@ -35,7 +34,7 @@ export const Outro = () => {
             fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
             fontSize: 17,
             fontWeight: 600,
-            color: ReGlowColors.OnDarkDim,
+            color: ReGlowColors.TextSecondary,
             letterSpacing: 2,
             textTransform: "uppercase",
             textAlign: "center",

@@ -119,7 +119,7 @@ export const NoNWordmark = ({
             fontSize: 34,
             fontWeight: 900,
             letterSpacing: -0.5,
-            color: ReGlowColors.OnNavy,
+            color: ReGlowColors.TextPrimary,
           }}
         >
           NoN

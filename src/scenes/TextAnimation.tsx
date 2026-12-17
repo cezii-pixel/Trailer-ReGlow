@@ -1,10 +1,8 @@
-import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
+import { interpolate, AbsoluteFill as Abs } from "remotion";
 import { ReGlowColors } from "../utils/colors";
 
-export const TextAnimation = () => {
-  const frame = useCurrentFrame();
-  // 32–41s (frame 960–1230): panel fades in 960–1050f
-  // Each character reveals every 15 frames starting at 960
+// 32-41s — ReGlow text: per-character styling, fonts, text effects animation
+export const TextAnimation = ({ frame }: { frame: number }) => {
   const panelOpacity = interpolate(frame, [960, 1050], [0, 1]);
 
   const word = "ReGlow";
@@ -17,11 +15,11 @@ export const TextAnimation = () => {
         style={{
           opacity,
           fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-          fontSize: 72,
+          fontSize: 64,
           fontWeight: 900,
           letterSpacing: -2,
-          color: i % 2 === 0 ? ReGlowColors.Accent : ReGlowColors.OnDark,
-          filter: i % 2 === 0 ? "drop-shadow(0 0 12px rgba(183,148,255,0.45))" : "none",
+          color: i % 2 === 0 ? ReGlowColors.Accent : ReGlowColors.TextPrimary,
+          filter: i % 2 === 0 ? "drop-shadow(0 0 12px rgba(0,255,136,0.45))" : "none",
           display: "inline-block",
         }}
       >
@@ -31,7 +29,8 @@ export const TextAnimation = () => {
   });
 
   return (
-    <Abs style={{ top: 0, left: 0, right: 0, bottom: 0, background: ReGlowColors.PreviewBg }}>
+    <Abs style={{ top: 0, left: 0, right: 0, bottom: 0, background: ReGlowColors.BgDark }}>
+      {/* Top bar */}
       <div
         style={{
           position: "absolute",
@@ -39,70 +38,143 @@ export const TextAnimation = () => {
           left: 0,
           right: 0,
           height: 56,
-          background: ReGlowColors.Panel,
-          borderBottom: `1px solid ${ReGlowColors.Line}`,
+          background: ReGlowColors.BgDark,
+          borderBottom: `1px solid ${ReGlowColors.Border}`,
           display: "flex",
           alignItems: "center",
-          padding: "0 20px",
+          padding: "0 16px",
+          justifyContent: "space-between",
         }}
       >
-        <div style={{ fontSize: 18, fontWeight: 800, color: ReGlowColors.OnDark, letterSpacing: -0.5 }}>
-          Text
+        <div
+          style={{
+            width: 32,
+            height: 32,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: ReGlowColors.TextPrimary,
+            fontSize: 24,
+          }}
+        >
+          ←
+        </div>
+        <div style={{ fontSize: 20, fontWeight: 800, color: ReGlowColors.TextPrimary }}>
+          Teks
+        </div>
+        <div
+          style={{
+            width: 32,
+            height: 32,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: ReGlowColors.TextSecondary,
+            fontSize: 24,
+          }}
+        >
+          🔍
         </div>
       </div>
 
+      {/* Preview with animated text */}
       <div
         style={{
           position: "absolute",
-          top: 120,
+          top: 64,
           left: 0,
           right: 0,
+          height: "40%",
+          background: ReGlowColors.BgPanel,
+          borderBottom: `1px solid ${ReGlowColors.Border}`,
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
-          gap: 10,
+          justifyContent: "center",
           opacity: panelOpacity,
         }}
       >
         <div style={{ display: "flex", gap: 6 }}>{chars}</div>
-
-        <div style={{ fontSize: 16, fontWeight: 700, color: ReGlowColors.OnDarkDim }}>
-          Per-character styling · fonts · text effects · path animation
-        </div>
       </div>
 
+      {/* Text style chips */}
       <div
         style={{
           position: "absolute",
-          bottom: 60,
+          top: "48%",
           left: 0,
           right: 0,
           display: "flex",
           justifyContent: "center",
-          gap: 12,
+          gap: 8,
+          padding: "0 16px",
           opacity: panelOpacity,
         }}
       >
         {[
           { label: "Fonts", color: ReGlowColors.Accent },
-          { label: "Per-char", color: ReGlowColors.Cool },
-          { label: "Effects", color: ReGlowColors.Gold },
-          { label: "Animate", color: ReGlowColors.HomeAccent },
+          { label: "Per-char", color: ReGlowColors.TextSecondary },
+          { label: "Efek", color: ReGlowColors.TextSecondary },
+          { label: "Animate", color: ReGlowColors.TextSecondary },
         ].map((c) => (
           <div
             key={c.label}
             style={{
               padding: "8px 16px",
-              background: ReGlowColors.Button,
-              border: `1px solid ${ReGlowColors.Line}`,
+              background: c.color === ReGlowColors.Accent ? ReGlowColors.Accent : ReGlowColors.BgInput,
               borderRadius: 20,
-              fontSize: 13,
+              fontSize: 12,
               fontWeight: 700,
-              color: ReGlowColors.OnDark,
-              boxShadow: `0 2px 8px ${ReGlowColors.BlackAlpha70}`,
+              color: c.color === ReGlowColors.Accent ? "#000" : ReGlowColors.TextPrimary,
             }}
           >
             {c.label}
+          </div>
+        ))}
+      </div>
+
+      {/* Right panel */}
+      <div
+        style={{
+          position: "absolute",
+          top: "48%",
+          right: 0,
+          width: 80,
+          bottom: 100,
+          background: ReGlowColors.BgPanel,
+          borderLeft: `1px solid ${ReGlowColors.Border}`,
+          padding: 12,
+          display: "flex",
+          flexDirection: "column",
+          gap: 8,
+          opacity: panelOpacity,
+        }}
+      >
+        {[
+          { icon: "↔", label: "Pindahkan" },
+          { icon: "↻", label: "Putar" },
+          { icon: "↔", label: "Ukur" },
+          { icon: "↕", label: "Kondongkan" },
+          { icon: "✒", label: "Alat Pena" },
+          { icon: "🔠", label: "Teks" },
+          { icon: "📏", label: "Takar" },
+        ].map((item, i) => (
+          <div
+            key={item.label}
+            style={{
+              height: 36,
+              background: i === 5 ? ReGlowColors.Accent : ReGlowColors.BgInput,
+              borderRadius: 8,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: i === 5 ? "#000" : ReGlowColors.TextPrimary,
+              fontSize: 11,
+              fontWeight: 700,
+              gap: 6,
+            }}
+          >
+            <div style={{ fontSize: 14 }}>{item.icon}</div>
+            <div>{item.label}</div>
           </div>
         ))}
       </div>

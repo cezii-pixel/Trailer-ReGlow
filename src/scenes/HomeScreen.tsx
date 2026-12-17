@@ -1,137 +1,285 @@
-import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
+import { interpolate, AbsoluteFill as Abs } from "remotion";
 import { ReGlowColors } from "../utils/colors";
 
-export const HomeScreen = () => {
-  const frame = useCurrentFrame();
-  // 5–14s (frame 150–420): cards fade in 150–240f, FAB 195–255f
+// 5-14s — ReGlow home screen: header, search, tabs, project cards, bottom nav + green FAB
+export const HomeScreen = ({ frame }: { frame: number }) => {
   const cardOpacity = interpolate(frame, [150, 240], [0, 1]);
   const fabOpacity = interpolate(frame, [195, 255], [0, 1]);
 
   return (
-    <Abs style={{ top: 0, left: 0, right: 0, bottom: 0, background: ReGlowColors.HomeBg }}>
+    <Abs style={{ top: 0, left: 0, right: 0, bottom: 0, background: ReGlowColors.BgDark }}>
+      {/* Top bar */}
       <div
         style={{
           position: "absolute",
           top: 0,
           left: 0,
           right: 0,
-          height: 60,
-          background: ReGlowColors.HomeBg,
-          borderBottom: `1px solid ${ReGlowColors.HomeLine}`,
+          height: 56,
+          background: ReGlowColors.BgDark,
+          borderBottom: `1px solid ${ReGlowColors.Border}`,
           display: "flex",
           alignItems: "center",
-          padding: "0 24px",
-        }}
-      >
-        <div style={{ fontSize: 20, fontWeight: 800, color: ReGlowColors.HomeInk, letterSpacing: -0.5 }}>
-          ReGlow
-        </div>
-        <div style={{ marginLeft: "auto", fontSize: 14, color: ReGlowColors.HomeMid }}>
-          Projects · Library · Community
-        </div>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          top: 100,
-          left: 0,
-          right: 0,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 16,
-          opacity: cardOpacity,
-        }}
-      >
-        <div style={{ fontSize: 26, fontWeight: 800, color: ReGlowColors.HomeInk }}>
-          No projects yet
-        </div>
-        <div style={{ fontSize: 16, color: ReGlowColors.HomeMid, textAlign: "center", maxWidth: 300 }}>
-          Start a motion graphics project — shapes, text, video, audio, keyframes, effects. <br />
-          Everything runs on-device, no watermark, no subscription.
-        </div>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          top: 280,
-          left: 40,
-          right: 40,
-          height: 140,
-          background: ReGlowColors.Card,
-          borderRadius: 20,
-          border: `1px solid ${ReGlowColors.HomeLine}`,
-          display: "flex",
-          alignItems: "center",
-          padding: "0 20px",
-          gap: 16,
-          boxShadow: "0 8px 24px rgba(0,0,0,0.06)",
-          opacity: cardOpacity,
+          padding: "0 16px",
+          justifyContent: "space-between",
         }}
       >
         <div
           style={{
-            width: 60,
-            height: 60,
-            background: ReGlowColors.HomeAccent,
-            borderRadius: 14,
+            width: 32,
+            height: 32,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: ReGlowColors.TextPrimary,
+            fontSize: 24,
+          }}
+        >
+          ←
+        </div>
+        <div style={{ fontSize: 20, fontWeight: 800, color: ReGlowColors.TextPrimary }}>
+          ReGlow
+        </div>
+        <div
+          style={{
+            width: 32,
+            height: 32,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: ReGlowColors.TextSecondary,
+            fontSize: 24,
+          }}
+        >
+          ≡
+        </div>
+      </div>
+
+      {/* Search bar */}
+      <div
+        style={{
+          position: "absolute",
+          top: 72,
+          left: 16,
+          right: 16,
+          height: 40,
+          background: ReGlowColors.BgInput,
+          borderRadius: 8,
+          display: "flex",
+          alignItems: "center",
+          padding: "0 12px",
+          opacity: cardOpacity,
+        }}
+      >
+        <div style={{ color: ReGlowColors.TextMuted, fontSize: 14, marginRight: 8 }}>
+          🔍
+        </div>
+        <div
+          style={{
+            flex: 1,
+            color: ReGlowColors.TextSecondary,
+            fontSize: 14,
+          }}
+        >
+          Cari di Komunitas
+        </div>
+      </div>
+
+      {/* Tag button */}
+      <div
+        style={{
+          position: "absolute",
+          top: 128,
+          left: 16,
+          height: 32,
+          padding: "0 12px",
+          background: ReGlowColors.BgPanel,
+          border: `1px solid ${ReGlowColors.Border}`,
+          borderRadius: 16,
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+          opacity: cardOpacity,
+        }}
+      >
+        <div style={{ color: ReGlowColors.Accent, fontSize: 14, fontWeight: 700 }}>
+          Tag
+        </div>
+        <div style={{ width: 8, height: 8, background: ReGlowColors.Accent, borderRadius: 4 }} />
+      </div>
+
+      {/* Sub-tabs */}
+      <div
+        style={{
+          position: "absolute",
+          top: 176,
+          left: 0,
+          right: 0,
+          height: 40,
+          display: "flex",
+          opacity: cardOpacity,
+        }}
+      >
+        {["Baru", "Proyek", "Preset"].map((tab) => (
+          <div
+            key={tab}
+            style={{
+              flex: 1,
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: ReGlowColors.Accent,
+              fontSize: 14,
+              fontWeight: 700,
+              borderBottom: `2px solid ${ReGlowColors.Accent}`,
+            }}
+          >
+            {tab}
+          </div>
+        ))}
+      </div>
+
+      {/* Sub-sub-tabs */}
+      <div
+        style={{
+          position: "absolute",
+          top: 224,
+          left: 0,
+          right: 0,
+          height: 36,
+          display: "flex",
+          opacity: cardOpacity,
+        }}
+      >
+        {["Efek", "Alat", "Tema"].map((tab) => (
+          <div
+            key={tab}
+            style={{
+              flex: 1,
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: ReGlowColors.TextMuted,
+              fontSize: 12,
+              fontWeight: 600,
+            }}
+          >
+            {tab}
+          </div>
+        ))}
+      </div>
+
+      {/* Project card */}
+      <div
+        style={{
+          position: "absolute",
+          top: 280,
+          left: 16,
+          right: 16,
+          height: 200,
+          background: ReGlowColors.BgPanel,
+          borderRadius: 16,
+          border: `1px solid ${ReGlowColors.Border}`,
+          overflow: "hidden",
+          opacity: cardOpacity,
+        }}
+      >
+        {/* Thumbnail */}
+        <div
+          style={{
+            width: "100%",
+            height: 140,
+            background: ReGlowColors.BgInput,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <span style={{ color: "#fff", fontWeight: 800, fontSize: 22 }}>M</span>
+          <div
+            style={{
+              width: 60,
+              height: 60,
+              background: ReGlowColors.Accent,
+              borderRadius: 12,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <span style={{ color: "#000", fontWeight: 800, fontSize: 24 }}>R</span>
+          </div>
         </div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: ReGlowColors.HomeInk }}>Travel montage</div>
-          <div style={{ fontSize: 13, color: ReGlowColors.HomeMid }}>12 clips · 2 tracks · 0:58</div>
-        </div>
-        <div style={{ fontSize: 13, fontWeight: 700, color: ReGlowColors.HomeAccent }}>
-          Open
+        <div style={{ padding: 12 }}>
+          <div style={{ fontSize: 16, fontWeight: 700, color: ReGlowColors.TextPrimary }}>
+            ReGlow Aurora
+          </div>
+          <div style={{ fontSize: 12, color: ReGlowColors.TextSecondary, marginTop: 4 }}>
+            5 klip · 0:34
+          </div>
         </div>
       </div>
 
+      {/* Bottom nav */}
       <div
         style={{
           position: "absolute",
-          top: 460,
-          left: 40,
-          right: 40,
-          height: 56,
-          background: `rgba(124, 58, 237, 0.08)`,
-          border: `1px dashed ${ReGlowColors.HomeAccent}`,
-          borderRadius: 12,
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 76,
+          background: ReGlowColors.BottomNavBg,
+          borderTop: `1px solid ${ReGlowColors.Border}`,
           display: "flex",
           alignItems: "center",
-          justifyContent: "center",
-          gap: 8,
-          opacity: cardOpacity,
+          justifyContent: "space-around",
+          opacity: fabOpacity,
         }}
       >
-        <span style={{ fontSize: 13, fontWeight: 700, color: ReGlowColors.HomeAccent }}>
-          Import .prt · .xml · .fla (Alight Motion)
-        </span>
+        <div style={{ color: ReGlowColors.BottomNavActive, fontSize: 12, fontWeight: 700 }}>
+          Proyek
+        </div>
+        <div style={{ color: ReGlowColors.BottomNavInactive, fontSize: 12, fontWeight: 600 }}>
+          Komunitas
+        </div>
+        {/* FAB placeholder - green circle */}
+        <div style={{ color: ReGlowColors.BottomNavInactive, fontSize: 12, fontWeight: 600 }}>
+          Template
+        </div>
+        <div style={{ color: ReGlowColors.BottomNavInactive, fontSize: 12, fontWeight: 600 }}>
+          Alat
+        </div>
       </div>
 
+      {/* FAB */}
       <div
         style={{
           position: "absolute",
-          bottom: 32,
-          right: 32,
+          bottom: 28,
+          left: "50%",
+          transform: "translateX(-50%)",
           width: 56,
           height: 56,
-          background: ReGlowColors.HomeAccent,
+          background: ReGlowColors.ButtonPrimary,
           borderRadius: 28,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          boxShadow: "0 10px 24px rgba(124,58,237,0.35)",
           opacity: fabOpacity,
+          boxShadow: `0 8px 24px ${ReGlowColors.AccentGlow}`,
         }}
       >
-        <span style={{ color: "#fff", fontWeight: 900, fontSize: 26, lineHeight: 1 }}>+</span>
+        <span
+          style={{
+            color: "#000",
+            fontWeight: 900,
+            fontSize: 32,
+            lineHeight: 1,
+          }}
+        >
+          +
+        </span>
       </div>
     </Abs>
   );

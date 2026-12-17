@@ -1,10 +1,8 @@
-import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
+import { interpolate, AbsoluteFill as Abs } from "remotion";
 import { ReGlowLogo, ReGlowWordmark } from "../components/ReGlowLogo";
 import { ReGlowColors } from "../utils/colors";
 
-export const Intro = () => {
-  const frame = useCurrentFrame();
-  // 0–5s: fade in mark (0–90f), wordmark (45–135f), tagline (90–180f)
+export const Intro = ({ frame }: { frame: number }) => {
   const markOpacity = interpolate(frame, [0, 90], [0, 1]);
   const wordmarkOpacity = interpolate(frame, [45, 135], [0, 1]);
   const taglineOpacity = interpolate(frame, [90, 180], [0, 0.9]);
@@ -34,7 +32,7 @@ export const Intro = () => {
             fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
             fontSize: 18,
             fontWeight: 600,
-            color: ReGlowColors.OnDarkDim,
+            color: ReGlowColors.TextSecondary,
             letterSpacing: 2,
             textTransform: "uppercase",
           }}

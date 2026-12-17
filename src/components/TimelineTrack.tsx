@@ -22,11 +22,11 @@ export const TimelineTrack = ({
   selected?: boolean;
   activePlayhead?: boolean;
 }) => {
-  const barColors: Record<string, { bar: string; stripe: string; onBar: string }> = {
-    video: { bar: ReGlowColors.LayerBar, stripe: ReGlowColors.LayerBarStripe, onBar: ReGlowColors.OnBar },
-    text: { bar: ReGlowColors.TextBar, stripe: ReGlowColors.TextBarStripe, onBar: ReGlowColors.OnBar },
-    audio: { bar: ReGlowColors.AudioBar, stripe: ReGlowColors.AudioWave, onBar: ReGlowColors.OnAudioBar },
-    layer: { bar: ReGlowColors.Panel, stripe: ReGlowColors.FieldHi, onBar: ReGlowColors.OnDark },
+  const barColors: Record<string, { bar: string; stripe: string }> = {
+    video: { bar: ReGlowColors.Accent, stripe: ReGlowColors.TextPrimary },
+    text: { bar: ReGlowColors.Accent, stripe: ReGlowColors.TextPrimary },
+    audio: { bar: ReGlowColors.Accent, stripe: ReGlowColors.TextPrimary },
+    layer: { bar: ReGlowColors.Accent, stripe: ReGlowColors.TextPrimary },
   };
 
   const c = barColors[type];
@@ -41,9 +41,9 @@ export const TimelineTrack = ({
           left: 0,
           width: "100%",
           height: "100%",
-          background: ReGlowColors.Panel,
+          background: ReGlowColors.BgPanel,
           borderRadius: 8,
-          border: `1px solid ${ReGlowColors.Line}`,
+          border: `1px solid ${ReGlowColors.Border}`,
           opacity: selected ? 1 : 0.85,
         }}
       />
@@ -94,7 +94,7 @@ export const TimelineTrack = ({
           fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           fontSize: 13,
           fontWeight: 700,
-          color: ReGlowColors.OnDark,
+          color: ReGlowColors.TextPrimary,
           whiteSpace: "nowrap",
           pointerEvents: "none",
         }}
@@ -133,7 +133,6 @@ export const KeyframeGraph = ({
   height?: number;
   time?: number;
 }) => {
-  // `time` is the playhead progress (0–1) passed from the parent scene
   const playheadX = interpolate(time, [0, 1], [0, width]);
 
   const path = `
@@ -151,9 +150,9 @@ export const KeyframeGraph = ({
           left: 0,
           width: "100%",
           height: "100%",
-          background: ReGlowColors.Deepest,
+          background: ReGlowColors.BgDark,
           borderRadius: 8,
-          border: `1px solid ${ReGlowColors.Line}`,
+          border: `1px solid ${ReGlowColors.Border}`,
         }}
       />
       <svg
@@ -166,11 +165,11 @@ export const KeyframeGraph = ({
           stroke={ReGlowColors.Accent}
           strokeWidth="2.5"
           fill="none"
-          style={{ filter: "drop-shadow(0 0 6px rgba(183,148,255,0.35))" }}
+          style={{ filter: "drop-shadow(0 0 6px rgba(0,255,136,0.35))" }}
         />
-        <circle cx={width * 0.1} cy={height * 0.8} r="4" fill={ReGlowColors.OnDark} />
+        <circle cx={width * 0.1} cy={height * 0.8} r="4" fill={ReGlowColors.TextPrimary} />
         <circle cx={width * 0.5} cy={height * 0.5} r="4" fill={ReGlowColors.Accent} />
-        <circle cx={width * 0.9} cy={height * 0.5} r="4" fill={ReGlowColors.OnDark} />
+        <circle cx={width * 0.9} cy={height * 0.5} r="4" fill={ReGlowColors.TextPrimary} />
       </svg>
       <div
         style={{
@@ -192,7 +191,7 @@ export const KeyframeGraph = ({
           fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           fontSize: 11,
           fontWeight: 700,
-          color: ReGlowColors.OnDarkDim,
+          color: ReGlowColors.TextSecondary,
           whiteSpace: "nowrap",
           transform: "translateX(-50%)",
         }}

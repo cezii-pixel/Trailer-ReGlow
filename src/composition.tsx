@@ -24,14 +24,14 @@ export const ID = "Trailer";
 
 export function TrailerContent() {
   const frame = useCurrentFrame();
-  if (frame < 150) return <Intro />;
-  if (frame < 420) return <HomeScreen />;
-  if (frame < 690) return <EditorTimeline />;
-  if (frame < 960) return <Effects />;
-  if (frame < 1230) return <TextAnimation />;
-  if (frame < 1500) return <Audio />;
-  if (frame < 1770) return <Export />;
-  return <Outro />;
+  if (frame < 150) return <Intro frame={frame} />;
+  if (frame < 420) return <HomeScreen frame={frame} />;
+  if (frame < 690) return <EditorTimeline frame={frame} />;
+  if (frame < 960) return <Effects frame={frame} />;
+  if (frame < 1230) return <TextAnimation frame={frame} />;
+  if (frame < 1500) return <Audio frame={frame} />;
+  if (frame < 1770) return <Export frame={frame} />;
+  return <Outro frame={frame} />;
 }
 
 export function Trailer() {
