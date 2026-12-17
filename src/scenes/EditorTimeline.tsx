@@ -1,6 +1,6 @@
 import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
-import { TimelineTrack, KeyframeGraph } from "@/components/TimelineTrack";
-import { ReGlowColors } from "@/utils/colors";
+import { TimelineTrack, KeyframeGraph } from "../components/TimelineTrack";
+import { ReGlowColors } from "../utils/colors";
 
 export const EditorTimeline = () => {
   const frame = useCurrentFrame();

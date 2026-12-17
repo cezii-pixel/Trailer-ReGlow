@@ -1,6 +1,6 @@
 import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
-import { ReGlowLogo, ReGlowWordmark } from "@/components/ReGlowLogo";
-import { ReGlowColors } from "@/utils/colors";
+import { ReGlowLogo, ReGlowWordmark } from "../components/ReGlowLogo";
+import { ReGlowColors } from "../utils/colors";
 
 export const Intro = () => {
   const frame = useCurrentFrame();

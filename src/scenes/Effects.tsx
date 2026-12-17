@@ -1,5 +1,5 @@
 import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
-import { ReGlowColors } from "@/utils/colors";
+import { ReGlowColors } from "../utils/colors";
 
 export const Effects = () => {
   const frame = useCurrentFrame();

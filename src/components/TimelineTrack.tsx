@@ -1,5 +1,5 @@
 import { interpolate, AbsoluteFill as Abs } from "remotion";
-import { ReGlowColors } from "@/utils/colors";
+import { ReGlowColors } from "./utils/colors";
 
 export const TimelineTrack = ({
   type,

@@ -1,5 +1,5 @@
 import { AbsoluteFill as Abs, interpolate } from "remotion";
-import { ReGlowColors } from "@/utils/colors";
+import { ReGlowColors } from "./utils/colors";
 
 export const ReGlowLogo = ({
   durationInFrames = 90,

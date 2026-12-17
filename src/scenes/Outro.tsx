@@ -1,6 +1,6 @@
 import { AbsoluteFill as Abs, interpolate, useCurrentFrame } from "remotion";
-import { NoNIcon, NoNWordmark } from "@/components/NoNLogo";
-import { ReGlowColors } from "@/utils/colors";
+import { NoNIcon, NoNWordmark } from "../components/NoNLogo";
+import { ReGlowColors } from "../utils/colors";
 
 export const Outro = () => {
   const frame = useCurrentFrame();

@@ -1,5 +1,5 @@
 import { AbsoluteFill as Abs, interpolate } from "remotion";
-import { ReGlowColors } from "@/utils/colors";
+import { ReGlowColors } from "./utils/colors";
 
 // NoN parent brand icon — white on black, taken from attached logo asset:
 // thick "N" strokes with an oval loop in the centre (like "NoN" inside one glyph).
