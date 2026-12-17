@@ -1,4 +1,4 @@
-import { useCurrentFrame } from "remotion";
+import { Composition, useCurrentFrame } from "remotion";
 import { Intro } from "./scenes/Intro";
 import { HomeScreen } from "./scenes/HomeScreen";
 import { EditorTimeline } from "./scenes/EditorTimeline";
@@ -22,17 +22,7 @@ export const FPS = 30;
 export const DURATION_IN_FRAMES = 2400;
 export const ID = "Trailer";
 
-export const composition = {
-  id: ID,
-  component: Trailer,
-  durationInFrames: DURATION_IN_FRAMES,
-  fps: FPS,
-  width: 1080,
-  height: 1920,
-  tags: ["regglow", "trailer", "remotion"],
-};
-
-export function Trailer() {
+export function TrailerContent() {
   const frame = useCurrentFrame();
   if (frame < 150) return <Intro />;
   if (frame < 420) return <HomeScreen />;
@@ -43,3 +33,26 @@ export function Trailer() {
   if (frame < 1770) return <Export />;
   return <Outro />;
 }
+
+export function Trailer() {
+  return (
+    <Composition
+      id={ID}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={DURATION_IN_FRAMES}
+      component={TrailerContent}
+    />
+  );
+}
+
+export const composition = {
+  id: ID,
+  component: Trailer,
+  durationInFrames: DURATION_IN_FRAMES,
+  fps: FPS,
+  width: 1080,
+  height: 1920,
+  tags: ["regglow", "trailer", "remotion"],
+};
